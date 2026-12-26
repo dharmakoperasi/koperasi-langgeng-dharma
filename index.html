@@ -67,7 +67,7 @@
       .grid.cols-4 .card-desc, .grid.cols-4 .read-more, .grid.cols-4 .seller-txt { display: none !important; }
       .grid.cols-4 .wa-btn, .grid.cols-4 .sold-badge-btn { font-size: 0.66rem !important; padding: 5px 3px !important; }
     }
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal-box { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
     .modal-close { position: absolute; top: 12px; right: 12px; background: #e2e8f0; color: #1e293b; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; cursor: pointer; z-index: 5; }
@@ -168,7 +168,7 @@
     <button class="modal-close" style="background:#fff;color:#0f172a;" onclick="closeModal('lightboxModal')">✕</button>
     <img id="lightboxImg" src="" alt="Layar Penuh" style="max-width:95vw;max-height:90vh;object-fit:contain;border-radius:8px;" />
   </div>
-  <div id="postModal" class="modal-bg" onclick="if(event.target===this) closeModal('postModal')">
+<div id="postModal" class="modal-bg" onclick="if(event.target===this) closeModal('postModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('postModal')">✕</button>
       <h2 style="font-size:1.2rem;color:#1e3a8a;">Pasang Iklan (Khusus Anggota)</h2>
@@ -221,8 +221,9 @@
             <textarea id="inDesc" rows="3" required placeholder="Jelaskan kondisi, ukuran, lokasi, dll."></textarea>
           </div>
           <div class="form-group">
-            <label>Foto Produk (Bisa pilih hingga 4 foto)</label>
-            <input type="file" id="inPhoto" accept="image/*" multiple />
+            <label>Foto Produk (Maks. 4 Foto — Klik foto untuk menjadikan UTAMA)</label>
+            <input type="file" id="inPhotoPicker" accept="image/*" multiple style="display:none;" onchange="handleNewPhotoSelect(event)" />
+            <div id="newPhotoGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;"></div>
           </div>
           <div class="form-group">
             <label>Nama Penjual *</label>
@@ -251,7 +252,7 @@
       </div>
     </div>
   </div>
-  <div id="sellerModal" class="modal-bg" onclick="if(event.target===this) closeModal('sellerModal')">
+<div id="sellerModal" class="modal-bg" onclick="if(event.target===this) closeModal('sellerModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('sellerModal')">✕</button>
       <h2 style="font-size:1.15rem;color:#1e3a8a;">Edit / Kelola Iklan Anggota</h2>
@@ -340,7 +341,7 @@
       </div>
     </div>
   </div>
-  <script>
+<script>
     const DEPLOY_ID = "AKfycbxsiuIaUDyiwIqlsvTIYeiTZSlv2SfMSrQ3SeFpuwUSl_PcDkcbEU0bL6uNerOQ8j_P";
     const SCRIPT_HOST = ["script", "google", "com"].join(".");
     const DRIVE_HOST = ["drive", "google", "com"].join(".");
@@ -489,9 +490,58 @@
       }
       openModal("detailModal");
     }
+let newAdFiles = [];
+
+    function renderNewPhotoGrid() {
+      const grid = document.getElementById("newPhotoGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      for (let i = 0; i < 4; i++) {
+        const slot = document.createElement("div");
+        slot.style.cssText = "aspect-ratio:1/1;border-radius:8px;overflow:hidden;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#f1f5f9;border:" +
+          (newAdFiles[i] && i === 0 ? "3px solid #f59e0b" : "2px dashed #cbd5e1");
+
+        if (newAdFiles[i]) {
+          slot.innerHTML = `
+            <img src="${newAdFiles[i].preview}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+            ${i === 0 ? `<span style="position:absolute;bottom:0;left:0;right:0;background:#f59e0b;color:#1e293b;font-size:0.6rem;font-weight:700;text-align:center;">UTAMA</span>` : ""}
+            <button type="button" onclick="event.stopPropagation();removeNewPhoto(${i})" style="position:absolute;top:2px;right:2px;background:rgba(15,23,42,0.75);color:#fff;border:none;width:18px;height:18px;border-radius:50%;font-size:0.65rem;cursor:pointer;">✕</button>
+          `;
+          slot.onclick = () => {
+            if (i > 0) {
+              const picked = newAdFiles.splice(i, 1)[0];
+              newAdFiles.unshift(picked);
+              renderNewPhotoGrid();
+            }
+          };
+        } else {
+          slot.innerHTML = `<span style="font-size:0.7rem;color:#64748b;text-align:center;font-weight:600;">+ Foto ${i + 1}</span>`;
+          slot.onclick = () => document.getElementById("inPhotoPicker").click();
+        }
+        grid.appendChild(slot);
+      }
+    }
+
+    function handleNewPhotoSelect(e) {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        if (newAdFiles.length >= 4) break;
+        newAdFiles.push({ file: f, preview: URL.createObjectURL(f) });
+      }
+      e.target.value = "";
+      renderNewPhotoGrid();
+    }
+
+    function removeNewPhoto(idx) {
+      newAdFiles.splice(idx, 1);
+      renderNewPhotoGrid();
+    }
+
     function openPostModal() {
       document.getElementById("postForm").reset();
       document.getElementById("changePinBox").style.display = "none";
+      newAdFiles = [];
+      renderNewPhotoGrid();
       if (verifiedMember) {
         document.getElementById("memberLoginBox").style.display = "none";
         document.getElementById("memberPostBox").style.display = "block";
@@ -645,7 +695,7 @@
       document.getElementById("adminDashboardBox").style.display = "none";
       openModal("adminModal");
     }
-    function buildCard(item, isSold) {
+function buildCard(item, isSold) {
       const id = item["ID"];
       const name = item["Product Name"];
       const price = formatRupiah(item["Price"]);
@@ -738,7 +788,7 @@
       activeItems.forEach(item => activeGrid.appendChild(buildCard(item, false)));
       soldItems.forEach(item => soldGrid.appendChild(buildCard(item, true)));
     }
-    function loadData() {
+function loadData() {
       return fetch(API_URL, { redirect: "follow" })
         .then(res => res.json())
         .then(data => {
@@ -787,7 +837,7 @@
       btn.textContent = "Mengunggah & memublikasikan iklan...";
 
       try {
-        const images = await filesToImagesArray(document.getElementById("inPhoto").files);
+        const images = await filesToImagesArray(newAdFiles.map(item => item.file));
 
         const payload = {
           action: "create",
@@ -857,8 +907,7 @@
         btn.textContent = "Simpan Perubahan";
       }
     }
-
-    async function manageAction(action, overrideId, overridePin) {
+async function manageAction(action, overrideId, overridePin) {
       const id = overrideId || selectedManageId;
       const pin = overridePin || document.getElementById("sellerPinInput").value.trim();
       if (!pin) { alert("Masukkan PIN terlebih dahulu."); return; }
