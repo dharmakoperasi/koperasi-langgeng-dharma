@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koperasi Langgeng Dharma Utama — Katalog & Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #1e293b; padding-bottom: 48px; }
+    header { background: #1e3a8a; color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 50px; height: 50px; border-radius: 50%; background: #fff; object-fit: contain; padding: 2px; flex-shrink: 0; }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand p { font-size: 0.78rem; color: #fcd34d; margin-top: 2px; }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-top { border: none; padding: 8px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .btn-gold { background: #f59e0b; color: #1e293b; }
+    .btn-gold:hover { background: #d97706; color: #fff; }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-outline:hover { background: rgba(255,255,255,0.22); }
+    .filters { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+    .filters input { flex: 2; min-width: 200px; padding: 10px 14px; border-radius: 8px; border: none; font-size: 16px; outline: none; }
+    .filters select { flex: 1; min-width: 160px; padding: 10px 14px; border-radius: 8px; border: none; font-size: 16px; outline: none; background: #fff; }
+    .section-title { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 24px 0 12px; display: flex; align-items: center; gap: 8px; }
+    .count-pill { background: #dbeafe; color: #1e40af; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; }
+    .status { text-align: center; color: #64748b; padding: 40px 16px; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.06); position: relative; }
+    .card.sold-card { opacity: 0.78; }
+    .sold-ribbon { position: absolute; top: 12px; left: 12px; background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; }
+    .card-img { width: 100%; height: 195px; object-fit: cover; background: #f1f5f9; cursor: pointer; display: block; }
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .cat-pill { background: #eff6ff; color: #1e40af; font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .seller-txt { font-size: 0.74rem; color: #64748b; }
+    .card-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; cursor: pointer; margin-bottom: 4px; }
+    .card-price { font-size: 1rem; font-weight: 700; color: #1e3a8a; margin-bottom: 8px; }
+    .card-desc { font-size: 0.85rem; color: #475569; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+    .read-more { background: none; border: none; color: #2563eb; font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-top: 4px; }
+    .card-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 6px; }
+    .wa-btn { display: block; width: 100%; text-align: center; background: #059669; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 10px; border-radius: 9px; }
+    .wa-btn:hover { background: #047857; }
+    .manage-link { background: none; border: none; color: #64748b; font-size: 0.75rem; cursor: pointer; text-decoration: underline; align-self: center; margin-top: 2px; }
+    .sold-badge-btn { display: block; width: 100%; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 0.85rem; padding: 10px; border-radius: 9px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+    .modal-close { position: absolute; top: 12px; right: 12px; background: #e2e8f0; color: #1e293b; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; cursor: pointer; }
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-family: inherit; }
+    .terms-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font-size: 0.78rem; color: #475569; margin-top: 12px; line-height: 1.45; max-height: 160px; overflow-y: auto; white-space: pre-line; }
+    .check-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 0.82rem; font-weight: 600; color: #1e293b; cursor: pointer; }
+    .submit-btn { width: 100%; margin-top: 16px; background: #1e3a8a; color: #fff; border: none; padding: 11px; border-radius: 9px; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+    .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .admin-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #fff; }
+    .btn-sm { border: none; padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; color: #fff; }
+    .member-banner { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .admin-tabs { display: flex; gap: 8px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px; }
+    .tab-btn { border: none; background: #f1f5f9; color: #475569; padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: #1e3a8a; color: #fff; }
+    .admin-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .admin-col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; }
+    .admin-col-header { font-size: 0.92rem; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+    @media (max-width: 768px) { .admin-two-col { grid-template-columns: 1fr; } }
+    .add-member-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+    .add-member-row { display: grid; grid-template-columns: 1fr 1.5fr 1fr auto; gap: 8px; margin-top: 8px; }
+    @media (max-width: 560px) { .add-member-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <img src="logo.png" alt="Logo" />
+          <div>
+            <h1>Koperasi Langgeng Dharma Utama</h1>
+            <p>Katalog Komunitas — Jual Beli & Info Anggota</p>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button class="btn-top btn-gold" onclick="openPostModal()">+ Pasang Iklan</button>
+          <button class="btn-top btn-outline" onclick="openAdminModal()">Admin</button>
+        </div>
+      </div>
+      <div class="filters">
+        <input id="searchInput" type="text" placeholder="Cari produk, deskripsi, atau penjual..." />
+        <select id="categoryFilter">
+          <option value="ALL">Semua Kategori</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusMessage" class="status">Memuat katalog produk...</div>
+
+    <div id="activeSection" style="display:none;">
+      <h2 class="section-title">Produk Tersedia <span id="activeCount" class="count-pill">0</span></h2>
+      <div id="productGrid" class="grid"></div>
+    </div>
+
+    <div id="soldSection" style="display:none;">
+      <h2 class="section-title" style="margin-top:36px;color:#64748b;">Sudah Terjual (Sold) <span id="soldCount" class="count-pill" style="background:#fee2e2;color:#991b1b;">0</span></h2>
+      <div id="soldGrid" class="grid"></div>
+    </div>
+  </main>
+
+  <div id="detailModal" class="modal-bg" onclick="if(event.target===this) closeModal('detailModal')">
+    <div class="modal-box" style="padding:0;overflow:hidden;">
+      <button class="modal-close" style="background:rgba(0,0,0,0.65);color:#fff;" onclick="closeModal('detailModal')">✕</button>
+      <img id="modalImg" src="" alt="" style="width:100%;height:230px;object-fit:cover;background:#f1f5f9;" />
+      <div style="padding:20px;">
+        <span id="modalCategory" class="cat-pill"></span>
+        <h2 id="modalTitle" style="font-size:1.25rem;margin-top:8px;"></h2>
+        <p id="modalPrice" class="card-price" style="font-size:1.15rem;margin-top:4px;"></p>
+        <p id="modalSeller" class="seller-txt" style="margin-bottom:10px;"></p>
+        <div id="modalDesc" style="font-size:0.9rem;color:#334155;line-height:1.55;white-space:pre-line;border-top:1px solid #e2e8f0;padding-top:12px;"></div>
+        <div style="margin-top:18px;">
+          <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="wa-btn">Pesan via WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="postModal" class="modal-bg" onclick="if(event.target===this) closeModal('postModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('postModal')">✕</button>
+      <h2 style="font-size:1.2rem;color:#1e3a8a;">Pasang Iklan (Khusus Anggota)</h2>
+
+      <div id="memberLoginBox">
+        <p style="font-size:0.82rem;color:#64748b;margin-top:4px;">Hanya anggota terdaftar Koperasi Langgeng Dharma Utama yang dapat memasang iklan.</p>
+        <div class="form-group">
+          <label>Nomor ID Anggota *</label>
+          <input type="text" id="loginMemberId" placeholder="Contoh: KOP001" />
+        </div>
+        <div class="form-group">
+          <label>PIN Anggota *</label>
+          <input type="password" id="loginMemberPin" placeholder="PIN default: 1234" />
+        </div>
+        <button type="button" id="verifyMemberBtn" class="submit-btn" onclick="verifyMemberLogin()">Verifikasi Keanggotaan</button>
+      </div>
+
+      <div id="memberPostBox" style="display:none;">
+        <div class="member-banner">
+          <span id="verifiedMemberLabel">Anggota Terverifikasi</span>
+          <div style="display:flex;gap:10px;">
+            <button type="button" style="background:none;border:none;color:#1e3a8a;font-weight:700;cursor:pointer;text-decoration:underline;font-size:0.78rem;" onclick="toggleChangePinBox()">Ubah PIN</button>
+            <button type="button" style="background:none;border:none;color:#047857;font-weight:700;cursor:pointer;text-decoration:underline;font-size:0.78rem;" onclick="logoutMember()">Ganti Akun</button>
+          </div>
+        </div>
+
+        <div id="changePinBox" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;padding:10px;border-radius:8px;margin-top:8px;">
+          <strong style="font-size:0.8rem;color:#1e3a8a;">Ubah PIN Anggota Saya</strong>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <input type="password" id="newSelfPin" maxlength="6" placeholder="PIN Baru (4-6 digit)" style="flex:1;padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;" />
+            <button type="button" id="saveSelfPinBtn" class="btn-top btn-gold" onclick="submitChangeSelfPin()">Simpan</button>
+          </div>
+        </div>
+
+        <form id="postForm" onsubmit="submitNewAd(event)">
+          <div class="form-group">
+            <label>Nama Produk *</label>
+            <input type="text" id="inName" required placeholder="Contoh: Kopi Lintong 100gr" />
+          </div>
+          <div class="form-group">
+            <label>Kategori *</label>
+            <select id="inCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label>Harga (Rp) *</label>
+            <input type="number" id="inPrice" required min="0" placeholder="50000" />
+          </div>
+          <div class="form-group">
+            <label>Deskripsi Produk *</label>
+            <textarea id="inDesc" rows="3" required placeholder="Jelaskan kondisi, ukuran, lokasi, dll."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Foto Produk (Opsional)</label>
+            <input type="file" id="inPhoto" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label>Nama Penjual *</label>
+            <input type="text" id="inSeller" required />
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp Penjual *</label>
+            <input type="tel" id="inWa" required placeholder="08123456789" />
+          </div>
+
+          <div id="termsBox" class="terms-box">
+            <strong>Syarat & Ketentuan Koperasi Langgeng Dharma Utama:</strong><br/>
+            1. Penjual wajib mencantumkan informasi produk, harga, dan foto yang jujur.<br/>
+            2. Transaksi dilakukan langsung via WhatsApp; Koperasi hanya menyediakan papan informasi komunitas.<br/>
+            3. Dilarang menjual barang ilegal atau melanggar hukum.<br/>
+            4. Penjual wajib menandai iklan sebagai <em>Terjual (Sold)</em> atau menghapusnya bila stok habis.
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="inTerms" required style="width:auto;margin-top:3px;" />
+            <span>Saya telah membaca dan menyetujui Syarat & Ketentuan di atas.</span>
+          </label>
+
+          <button type="submit" id="submitAdBtn" class="submit-btn">Kirim Iklan untuk Persetujuan</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div id="sellerModal" class="modal-bg" onclick="if(event.target===this) closeModal('sellerModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('sellerModal')">✕</button>
+      <h2 style="font-size:1.15rem;color:#1e3a8a;">Kelola Iklan Anggota</h2>
+      <p id="manageProductTitle" style="font-size:0.9rem;font-weight:600;margin-top:6px;"></p>
+      <div class="form-group">
+        <label>Masukkan PIN Anggota Anda (atau Master Admin PIN):</label>
+        <input type="password" id="sellerPinInput" placeholder="Masukkan PIN" />
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <button class="submit-btn" style="background:#d97706;margin-top:0;" onclick="manageAction('sold')">Tandai Terjual (Sold)</button>
+        <button class="submit-btn" style="background:#dc2626;margin-top:0;" onclick="manageAction('delete')">Hapus Iklan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal-bg" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal-box" style="max-width:1040px;">
+      <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+      <h2 style="font-size:1.2rem;color:#1e3a8a;">Panel Admin Koperasi</h2>
+
+      <div id="adminLoginBox" style="max-width:420px;">
+        <p style="font-size:0.82rem;color:#64748b;margin-top:4px;">Khusus Pengurus / Admin Koperasi Langgeng Dharma Utama.</p>
+        <div class="form-group">
+          <label>Masukkan Master Admin PIN:</label>
+          <input type="password" id="adminPinInput" placeholder="Masukkan Master Admin PIN" />
+        </div>
+        <button id="adminLoginBtn" class="submit-btn" onclick="unlockAdmin()">Masuk ke Panel Admin</button>
+      </div>
+
+      <div id="adminDashboardBox" style="display:none;margin-top:14px;">
+        <div class="admin-tabs">
+          <button id="tabBtnProducts" class="tab-btn active" onclick="switchAdminTab('products')">Kelola Iklan</button>
+          <button id="tabBtnMembers" class="tab-btn" onclick="switchAdminTab('members')">Kelola Anggota</button>
+        </div>
+
+        <div id="adminProductsTab"></div>
+
+        <div id="adminMembersTab" style="display:none;">
+          <div class="add-member-box">
+            <strong style="font-size:0.86rem;color:#1e3a8a;">+ Tambah Anggota Koperasi Baru</strong>
+            <div class="add-member-row">
+              <input type="text" id="newMemId" placeholder="ID (mis. KOP004)" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;" />
+              <input type="text" id="newMemName" placeholder="Nama Lengkap" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;" />
+              <input type="text" id="newMemPin" placeholder="PIN (default 1234)" maxlength="6" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;" />
+              <button id="addMemBtn" class="btn-top btn-gold" onclick="addNewMember()">Tambah</button>
+            </div>
+          </div>
+          <div id="adminMembersList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const DEPLOY_ID = "AKfycbxsiuIaUDyiwIqlsvTIYeiTZSlv2SfMSrQ3SeFpuwUSl_PcDkcbEU0bL6uNerOQ8j_P";
+    const SCRIPT_HOST = ["script", "google", "com"].join(".");
+    const DRIVE_HOST = ["drive", "google", "com"].join(".");
+    const WA_HOST = ["wa", "me"].join(".");
+
+    const API_URL = "https://" + SCRIPT_HOST + "/macros/s/" + DEPLOY_ID + "/exec";
+    const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='600' height='400'><rect width='100%' height='100%' fill='%23e2e8f0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='sans-serif' font-size='22'>Foto Produk</text></svg>";
+
+    let allProducts = [];
+    let allCategories = [];
+    let adminMembers = [];
+    let activeAdminPin = "";
+    let selectedManageId = "";
+    let verifiedMember = null;
+
+    function formatRupiah(value) {
+      const num = parseInt(String(value || "").replace(/[^0-9]/g, ""), 10);
+      if (isNaN(num)) return value || "-";
+      return "Rp " + num.toLocaleString("id-ID");
+    }
+
+    function formatDateID(rawDate) {
+      if (!rawDate) return "";
+      const d = new Date(rawDate);
+      if (isNaN(d.getTime())) return String(rawDate).trim();
+      return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function formatWA(wa) {
+      let clean = String(wa || "").replace(/[^0-9]/g, "");
+      if (clean.startsWith("0")) clean = "62" + clean.slice(1);
+      return clean;
+    }
+
+    function buildWaUrl(waNumber, text) {
+      return "https://" + WA_HOST + "/" + waNumber + "?text=" + encodeURIComponent(text);
+    }
+
+    function fixDriveImg(url) {
+      const val = String(url || "").trim();
+      if (!val) return FALLBACK_IMG;
+      const match = val.match(/id=([a-zA-Z0-9_-]+)/) || val.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (match) return "https://" + DRIVE_HOST + "/thumbnail?id=" + match[1] + "&sz=w800";
+      return val;
+    }
+
+    function populateDropdowns() {
+      const filterSelect = document.getElementById("categoryFilter");
+      const formSelect = document.getElementById("inCategory");
+      filterSelect.innerHTML = '<option value="ALL">Semua Kategori</option>';
+      formSelect.innerHTML = '<option value="">-- Pilih Kategori --</option>';
+
+      allCategories.forEach(cat => {
+        const o1 = document.createElement("option");
+        o1.value = cat; o1.textContent = cat;
+        filterSelect.appendChild(o1);
+
+        const o2 = document.createElement("option");
+        o2.value = cat; o2.textContent = cat;
+        formSelect.appendChild(o2);
+      });
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openDetailModal(id) {
+      const item = allProducts.find(p => String(p["ID"]) === String(id));
+      if (!item) return;
+      const isSold = String(item["Status"] || "").trim().toLowerCase() === "sold";
+      const waNumber = formatWA(item["Seller WA"]);
+      const msg = `Halo ${item["Seller Name"] || ""}, saya tertarik memesan *${item["Product Name"]}* (${formatRupiah(item["Price"])}) dari Koperasi Langgeng Dharma Utama.`;
+
+      const mImg = document.getElementById("modalImg");
+      mImg.src = fixDriveImg(item["ImageUrl"]);
+      mImg.onerror = function() { this.src = FALLBACK_IMG; };
+
+      const dateStr = formatDateID(item["Upload Date"]);
+      const sellerText = item["Seller Name"] ? `Penjual: ${item["Seller Name"]}` : "";
+
+      document.getElementById("modalCategory").textContent = item["Category"] || "Umum";
+      document.getElementById("modalTitle").textContent = item["Product Name"];
+      document.getElementById("modalPrice").textContent = formatRupiah(item["Price"]);
+      document.getElementById("modalSeller").textContent = [sellerText, dateStr ? `Diposting: ${dateStr}` : ""].filter(Boolean).join(" • ");
+      document.getElementById("modalDesc").textContent = item["Description"] || "Tidak ada deskripsi tambahan.";
+
+      const waBtn = document.getElementById("modalWaBtn");
+      if (!isSold && waNumber) {
+        waBtn.href = buildWaUrl(waNumber, msg);
+        waBtn.style.display = "block";
+      } else {
+        waBtn.style.display = "none";
+      }
+      openModal("detailModal");
+    }
+
+    function openPostModal() {
+      document.getElementById("postForm").reset();
+      document.getElementById("changePinBox").style.display = "none";
+      if (verifiedMember) {
+        document.getElementById("memberLoginBox").style.display = "none";
+        document.getElementById("memberPostBox").style.display = "block";
+        document.getElementById("inSeller").value = verifiedMember.name;
+      } else {
+        document.getElementById("memberLoginBox").style.display = "block";
+        document.getElementById("memberPostBox").style.display = "none";
+      }
+      openModal("postModal");
+    }
+
+    async function verifyMemberLogin() {
+      const memberId = document.getElementById("loginMemberId").value.trim();
+      const memberPin = document.getElementById("loginMemberPin").value.trim();
+      if (!memberId || !memberPin) { alert("Masukkan ID Anggota dan PIN Anggota."); return; }
+
+      const btn = document.getElementById("verifyMemberBtn");
+      btn.disabled = true;
+      btn.textContent = "Memeriksa keanggotaan...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "verifyMember", memberId, memberPin })
+        });
+        const result = await res.json();
+        if (result.ok) {
+          verifiedMember = { id: memberId, pin: memberPin, name: result.name };
+          document.getElementById("verifiedMemberLabel").textContent = `Anggota: ${result.name} (${memberId})`;
+          document.getElementById("inSeller").value = result.name;
+          document.getElementById("memberLoginBox").style.display = "none";
+          document.getElementById("memberPostBox").style.display = "block";
+        } else {
+          alert(result.message);
+        }
+      } catch (e) {
+        alert("Gagal memverifikasi anggota. Pastikan Apps Script sudah di-deploy ulang.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verifikasi Keanggotaan";
+      }
+    }
+
+    function toggleChangePinBox() {
+      const box = document.getElementById("changePinBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    async function submitChangeSelfPin() {
+      if (!verifiedMember) return;
+      const newPin = document.getElementById("newSelfPin").value.trim();
+      if (newPin.length < 4) { alert("PIN baru minimal 4 digit."); return; }
+
+      const btn = document.getElementById("saveSelfPinBtn");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "changeMemberPin",
+            memberId: verifiedMember.id,
+            oldPin: verifiedMember.pin,
+            newPin: newPin
+          })
+        });
+        const result = await res.json();
+        alert(result.message);
+        if (result.ok) {
+          verifiedMember.pin = newPin;
+          document.getElementById("newSelfPin").value = "";
+          document.getElementById("changePinBox").style.display = "none";
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan";
+      }
+    }
+
+    function logoutMember() {
+      verifiedMember = null;
+      document.getElementById("loginMemberId").value = "";
+      document.getElementById("loginMemberPin").value = "";
+      document.getElementById("changePinBox").style.display = "none";
+      document.getElementById("memberLoginBox").style.display = "block";
+      document.getElementById("memberPostBox").style.display = "none";
+    }
+
+    function openSellerManage(id, name) {
+      selectedManageId = id;
+      document.getElementById("manageProductTitle").textContent = name;
+      document.getElementById("sellerPinInput").value = verifiedMember ? verifiedMember.pin : "";
+      openModal("sellerModal");
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminLoginBox").style.display = "block";
+      document.getElementById("adminDashboardBox").style.display = "none";
+      openModal("adminModal");
+    }
+    function buildCard(item, isSold) {
+      const id = item["ID"];
+      const name = item["Product Name"];
+      const price = formatRupiah(item["Price"]);
+      const category = item["Category"] || "Umum";
+      const seller = item["Seller Name"] || "Anggota Koperasi";
+      const dateLabel = formatDateID(item["Upload Date"]);
+      const desc = String(item["Description"] || "");
+      const waNumber = formatWA(item["Seller WA"]);
+      const message = `Halo ${seller}, saya tertarik memesan *${name}* (${price}) dari Koperasi Langgeng Dharma Utama.`;
+      const waLink = waNumber ? buildWaUrl(waNumber, message) : "#";
+      const imgUrl = fixDriveImg(item["ImageUrl"]);
+
+      const card = document.createElement("div");
+      card.className = "card" + (isSold ? " sold-card" : "");
+      card.innerHTML = `
+        ${isSold ? `<span class="sold-ribbon">TERJUAL</span>` : ""}
+        <div>
+          <img src="${imgUrl}" alt="${name}" onerror="this.src='${FALLBACK_IMG}'" class="card-img" onclick="openDetailModal('${id}')" />
+          <div class="card-body">
+            <div>
+              <div class="card-meta">
+                <span class="cat-pill">${category}</span>
+                <span class="seller-txt" style="text-align:right;">Oleh: ${seller}${dateLabel ? `<br/><span style="font-size:0.68rem;color:#94a3b8;">${dateLabel}</span>` : ""}</span>
+              </div>
+              <h3 class="card-title" onclick="openDetailModal('${id}')">${name}</h3>
+              <p class="card-price">${price}</p>
+              <p class="card-desc">${desc}</p>
+              ${desc.length > 90 ? `<button class="read-more" onclick="openDetailModal('${id}')">Baca selengkapnya...</button>` : ""}
+            </div>
+            <div class="card-footer">
+              ${isSold
+                ? `<span class="sold-badge-btn">Produk Sudah Terjual</span>`
+                : (waNumber
+                    ? `<a href="${waLink}" target="_blank" rel="noopener" class="wa-btn">Chat WA (${seller})</a>`
+                    : `<span class="sold-badge-btn">Nomor WA tidak tersedia</span>`)
+              }
+              <button class="manage-link" onclick="openSellerManage('${id}', '${name.replace(/'/g, "\\'")}')">Kelola / Hapus Iklan</button>
+            </div>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const selectedCat = document.getElementById("categoryFilter").value;
+      const status = document.getElementById("statusMessage");
+
+      const matchesFilter = item => {
+        const name = String(item["Product Name"] || "").toLowerCase();
+        const desc = String(item["Description"] || "").toLowerCase();
+        const seller = String(item["Seller Name"] || "").toLowerCase();
+        const cat = String(item["Category"] || "").trim();
+        return (name.includes(query) || desc.includes(query) || seller.includes(query)) &&
+               (selectedCat === "ALL" || cat === selectedCat);
+      };
+
+      const sortNewest = (a, b) => new Date(b["Upload Date"] || 0) - new Date(a["Upload Date"] || 0);
+      const activeItems = allProducts.filter(p => String(p["Status"] || "").trim().toLowerCase() === "approved" && matchesFilter(p)).sort(sortNewest);
+      const soldItems = allProducts.filter(p => String(p["Status"] || "").trim().toLowerCase() === "sold" && matchesFilter(p)).sort(sortNewest);
+
+      const activeGrid = document.getElementById("productGrid");
+      const soldGrid = document.getElementById("soldGrid");
+      activeGrid.innerHTML = "";
+      soldGrid.innerHTML = "";
+
+      document.getElementById("activeCount").textContent = activeItems.length;
+      document.getElementById("soldCount").textContent = soldItems.length;
+
+      if (activeItems.length === 0 && soldItems.length === 0) {
+        status.textContent = "Tidak ada produk yang cocok dengan pencarian Anda.";
+        status.style.display = "block";
+        document.getElementById("activeSection").style.display = "none";
+        document.getElementById("soldSection").style.display = "none";
+        return;
+      }
+
+      status.style.display = "none";
+      document.getElementById("activeSection").style.display = activeItems.length ? "block" : "none";
+      document.getElementById("soldSection").style.display = soldItems.length ? "block" : "none";
+
+      activeItems.forEach(item => activeGrid.appendChild(buildCard(item, false)));
+      soldItems.forEach(item => soldGrid.appendChild(buildCard(item, true)));
+    }
+
+    function loadData() {
+      return fetch(API_URL, { redirect: "follow" })
+        .then(res => res.json())
+        .then(data => {
+          allProducts = data.products || [];
+          allCategories = data.categories || [];
+          if (data.termsBody) {
+            document.getElementById("termsBox").innerHTML =
+              "<strong>" + (data.termsTitle || "Syarat & Ketentuan") + "</strong><br/><br/>" + data.termsBody;
+          }
+          populateDropdowns();
+          renderProducts();
+        })
+        .catch(() => {
+          document.getElementById("statusMessage").textContent = "Gagal memuat data. Pastikan Apps Script sudah di-deploy ulang sebagai New Version.";
+        });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(",")[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitNewAd(e) {
+      e.preventDefault();
+      if (!verifiedMember) { alert("Silakan verifikasi keanggotaan terlebih dahulu."); return; }
+      if (!document.getElementById("inTerms").checked) {
+        alert("Anda harus menyetujui Syarat & Ketentuan terlebih dahulu.");
+        return;
+      }
+      const btn = document.getElementById("submitAdBtn");
+      btn.disabled = true;
+      btn.textContent = "Mengunggah iklan...";
+
+      try {
+        const photoFile = document.getElementById("inPhoto").files[0];
+        let imageBase64 = "", imageName = "", imageType = "";
+        if (photoFile) {
+          imageBase64 = await fileToBase64(photoFile);
+          imageName = photoFile.name;
+          imageType = photoFile.type;
+        }
+
+        const payload = {
+          action: "create",
+          memberId: verifiedMember.id,
+          memberPin: verifiedMember.pin,
+          productName: document.getElementById("inName").value.trim(),
+          category: document.getElementById("inCategory").value,
+          price: document.getElementById("inPrice").value,
+          description: document.getElementById("inDesc").value.trim(),
+          sellerName: document.getElementById("inSeller").value.trim(),
+          sellerWa: document.getElementById("inWa").value.trim(),
+          agreedTerms: true,
+          imageBase64, imageName, imageType
+        };
+
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const result = await res.json();
+        alert(result.message);
+        if (result.ok) {
+          closeModal("postModal");
+          loadData();
+        }
+      } catch (err) {
+        alert("Terjadi kesalahan saat mengirim iklan.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Kirim Iklan untuk Persetujuan";
+      }
+    }
+    async function manageAction(action, overrideId, overridePin) {
+      const id = overrideId || selectedManageId;
+      const pin = overridePin || document.getElementById("sellerPinInput").value.trim();
+      if (!pin) { alert("Masukkan PIN terlebih dahulu."); return; }
+      if (action === "delete" && !confirm("Yakin ingin menghapus permanen iklan ini?")) return;
+
+      const res = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action, id, pin }) });
+      const result = await res.json();
+      alert(result.message);
+      if (result.ok) {
+        closeModal("sellerModal");
+        await loadData();
+        if (document.getElementById("adminDashboardBox").style.display === "block") {
+          renderAdminProducts();
+        }
+      }
+    }
+
+    async function fetchAdminMembers() {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "verifyAdmin", pin: activeAdminPin })
+      });
+      const result = await res.json();
+      if (result.ok) {
+        adminMembers = result.members || [];
+        renderAdminMembers();
+      }
+      return result;
+    }
+
+    async function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (!pin) { alert("Masukkan Master Admin PIN."); return; }
+      const btn = document.getElementById("adminLoginBtn");
+      btn.disabled = true;
+      btn.textContent = "Memeriksa PIN...";
+
+      try {
+        activeAdminPin = pin;
+        const result = await fetchAdminMembers();
+        if (result.ok) {
+          document.getElementById("adminLoginBox").style.display = "none";
+          document.getElementById("adminDashboardBox").style.display = "block";
+          switchAdminTab("products");
+        } else {
+          alert(result.message);
+        }
+      } catch (e) {
+        alert("Gagal memverifikasi PIN Admin.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Masuk ke Panel Admin";
+      }
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById("tabBtnProducts").classList.toggle("active", tab === "products");
+      document.getElementById("tabBtnMembers").classList.toggle("active", tab === "members");
+      document.getElementById("adminProductsTab").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("adminMembersTab").style.display = tab === "members" ? "block" : "none";
+      if (tab === "products") renderAdminProducts();
+      if (tab === "members") renderAdminMembers();
+    }
+
+    function buildAdminCard(p) {
+      const st = String(p["Status"] || "");
+      const row = document.createElement("div");
+      row.className = "admin-item";
+      row.innerHTML = `
+        <div style="flex:1;min-width:160px;">
+          <strong>${p["Product Name"]}</strong> <span style="font-size:0.74rem;color:#1e40af;">[${st}]</span><br/>
+          <span style="font-size:0.78rem;color:#64748b;">${p["Category"]} • ${formatRupiah(p["Price"])} • Oleh: ${p["Seller Name"]}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          ${st.toLowerCase() !== "approved" ? `<button class="btn-sm" style="background:#059669;" onclick="manageAction('approve','${p["ID"]}','${activeAdminPin}')">Approve</button>` : ""}
+          ${st.toLowerCase() !== "sold" ? `<button class="btn-sm" style="background:#d97706;" onclick="manageAction('sold','${p["ID"]}','${activeAdminPin}')">Sold</button>` : ""}
+          <button class="btn-sm" style="background:#dc2626;" onclick="manageAction('delete','${p["ID"]}','${activeAdminPin}')">Hapus</button>
+        </div>
+      `;
+      return row;
+    }
+
+    function renderAdminProducts() {
+      const box = document.getElementById("adminProductsTab");
+      const pendingItems = allProducts.filter(p => String(p["Status"] || "").trim().toLowerCase() !== "approved" && String(p["Status"] || "").trim().toLowerCase() !== "sold");
+      const approvedItems = allProducts.filter(p => {
+        const s = String(p["Status"] || "").trim().toLowerCase();
+        return s === "approved" || s === "sold";
+      });
+
+      box.innerHTML = `
+        <div class="admin-two-col">
+          <div class="admin-col">
+            <div class="admin-col-header" style="color:#b45309;">
+              <span>Need Approval (Menunggu)</span>
+              <span class="count-pill" style="background:#fef3c7;color:#b45309;">${pendingItems.length}</span>
+            </div>
+            <div id="colPendingList"></div>
+          </div>
+          <div class="admin-col">
+            <div class="admin-col-header" style="color:#065f46;">
+              <span>Approved &amp; Sold</span>
+              <span class="count-pill" style="background:#d1fae5;color:#065f46;">${approvedItems.length}</span>
+            </div>
+            <div id="colApprovedList"></div>
+          </div>
+        </div>
+      `;
+
+      const pendingList = document.getElementById("colPendingList");
+      const approvedList = document.getElementById("colApprovedList");
+
+      if (pendingItems.length === 0) {
+        pendingList.innerHTML = `<p style="font-size:0.8rem;color:#94a3b8;margin-top:12px;">Tidak ada iklan yang menunggu persetujuan.</p>`;
+      } else {
+        pendingItems.forEach(p => pendingList.appendChild(buildAdminCard(p)));
+      }
+
+      if (approvedItems.length === 0) {
+        approvedList.innerHTML = `<p style="font-size:0.8rem;color:#94a3b8;margin-top:12px;">Belum ada iklan yang disetujui.</p>`;
+      } else {
+        approvedItems.forEach(p => approvedList.appendChild(buildAdminCard(p)));
+      }
+    }
+
+    function renderAdminMembers() {
+      const list = document.getElementById("adminMembersList");
+      list.innerHTML = `<p style="font-size:0.82rem;color:#64748b;">Total ${adminMembers.length} anggota terdaftar:</p>`;
+      adminMembers.forEach(m => {
+        const isActive = m.status.toLowerCase() === "active";
+        const row = document.createElement("div");
+        row.className = "admin-item";
+        row.innerHTML = `
+          <div>
+            <strong>${m.name}</strong> <span style="font-size:0.75rem;color:#1e40af;">(${m.memberId})</span><br/>
+            <span style="font-size:0.78rem;color:#64748b;">PIN: <code>${m.pin}</code> • Status: <strong style="color:${isActive ? '#059669' : '#dc2626'};">${m.status}</strong></span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn-sm" style="background:#2563eb;" onclick="memberAdminAction('resetMemberPin','${m.memberId}')">Reset PIN (1234)</button>
+            <button class="btn-sm" style="background:${isActive ? '#d97706' : '#059669'};" onclick="memberAdminAction('toggleMember','${m.memberId}')">${isActive ? 'Nonaktifkan' : 'Aktifkan'}</button>
+            <button class="btn-sm" style="background:#dc2626;" onclick="memberAdminAction('deleteMember','${m.memberId}')">Hapus</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    async function addNewMember() {
+      const memberId = document.getElementById("newMemId").value.trim();
+      const name = document.getElementById("newMemName").value.trim();
+      const memberPin = document.getElementById("newMemPin").value.trim() || "1234";
+      if (!memberId || !name) { alert("Isi ID Anggota dan Nama."); return; }
+
+      const btn = document.getElementById("addMemBtn");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "addMember", pin: activeAdminPin, memberId, name, memberPin })
+        });
+        const result = await res.json();
+        alert(result.message);
+        if (result.ok) {
+          document.getElementById("newMemId").value = "";
+          document.getElementById("newMemName").value = "";
+          document.getElementById("newMemPin").value = "";
+          await fetchAdminMembers();
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Tambah";
+      }
+    }
+
+    async function memberAdminAction(action, memberId) {
+      if (action === "resetMemberPin" && !confirm("Reset PIN anggota " + memberId + " kembali ke default 1234?")) return;
+      if (action === "deleteMember" && !confirm("Yakin ingin menghapus anggota " + memberId + "?")) return;
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action, pin: activeAdminPin, memberId })
+      });
+      const result = await res.json();
+      alert(result.message);
+      if (result.ok) await fetchAdminMembers();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("categoryFilter").addEventListener("change", renderProducts);
+    loadData();
+  </script>
+</body>
+</html>
