@@ -70,7 +70,7 @@
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal-box { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
-    .modal-close { position: absolute; top: 12px; right: 12px; background: #e2e8f0; color: #1e293b; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; cursor: pointer; }
+    .modal-close { position: absolute; top: 12px; right: 12px; background: #e2e8f0; color: #1e293b; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; cursor: pointer; z-index: 5; }
     .form-group { margin-top: 12px; }
     .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-family: inherit; }
@@ -146,8 +146,12 @@
   <div id="detailModal" class="modal-bg" onclick="if(event.target===this) closeModal('detailModal')">
     <div class="modal-box" style="padding:0;overflow:hidden;">
       <button class="modal-close" style="background:rgba(0,0,0,0.65);color:#fff;" onclick="closeModal('detailModal')">✕</button>
-      <img id="modalImg" src="" alt="" style="width:100%;height:230px;object-fit:cover;background:#f1f5f9;" />
-      <div style="padding:20px;">
+      <div style="position:relative;background:#0f172a;">
+        <img id="modalImg" src="" alt="" onclick="openLightbox(this.src)" title="Klik untuk layar penuh" style="width:100%;height:240px;object-fit:contain;display:block;cursor:zoom-in;" />
+        <button type="button" onclick="openLightbox(document.getElementById('modalImg').src)" style="position:absolute;bottom:8px;right:8px;background:rgba(15,23,42,0.8);color:#fff;border:1px solid rgba(255,255,255,0.25);padding:4px 10px;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">🔍 Layar Penuh</button>
+      </div>
+      <div id="modalThumbs" style="display:flex;gap:8px;padding:10px 20px 0;overflow-x:auto;"></div>
+      <div style="padding:16px 20px 20px;">
         <span id="modalCategory" class="cat-pill"></span>
         <h2 id="modalTitle" style="font-size:1.25rem;margin-top:8px;"></h2>
         <p id="modalPrice" class="card-price" style="font-size:1.15rem;margin-top:4px;"></p>
@@ -158,6 +162,11 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <div id="lightboxModal" class="modal-bg" style="background:rgba(0,0,0,0.92);z-index:60;" onclick="closeModal('lightboxModal')">
+    <button class="modal-close" style="background:#fff;color:#0f172a;" onclick="closeModal('lightboxModal')">✕</button>
+    <img id="lightboxImg" src="" alt="Layar Penuh" style="max-width:95vw;max-height:90vh;object-fit:contain;border-radius:8px;" />
   </div>
   <div id="postModal" class="modal-bg" onclick="if(event.target===this) closeModal('postModal')">
     <div class="modal-box">
@@ -212,8 +221,8 @@
             <textarea id="inDesc" rows="3" required placeholder="Jelaskan kondisi, ukuran, lokasi, dll."></textarea>
           </div>
           <div class="form-group">
-            <label>Foto Produk (Opsional)</label>
-            <input type="file" id="inPhoto" accept="image/*" />
+            <label>Foto Produk (Bisa pilih hingga 4 foto)</label>
+            <input type="file" id="inPhoto" accept="image/*" multiple />
           </div>
           <div class="form-group">
             <label>Nama Penjual *</label>
@@ -264,9 +273,13 @@
         <label>Deskripsi Produk *</label>
         <textarea id="editDesc" rows="3" required></textarea>
       </div>
+      <div id="editCoverPickerBox" class="form-group" style="display:none;">
+        <label>Pilih Foto Utama (Cover Depan) — Klik gambar untuk menjadikan utama:</label>
+        <div id="editCoverThumbs" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
+      </div>
       <div class="form-group">
-        <label>Ganti Foto Produk (Biarkan kosong jika tidak diganti)</label>
-        <input type="file" id="editPhoto" accept="image/*" />
+        <label>Ganti Foto Produk (Bisa pilih hingga 4 foto; biarkan kosong jika tidak diganti)</label>
+        <input type="file" id="editPhoto" accept="image/*" multiple />
       </div>
       <div class="form-group">
         <label>Nama Penjual *</label>
@@ -316,7 +329,7 @@
           <div class="add-member-box">
             <strong style="font-size:0.86rem;color:#1e3a8a;">+ Tambah Anggota Koperasi Baru</strong>
             <div class="add-member-row">
-              <input type="text" id="newMemId" placeholder="ID (mis. KOP004)" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;" />
+              <input type="text" id="newMemId" placeholder="ID (mis. KOP006)" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;" />
               <input type="text" id="newMemName" placeholder="Nama Lengkap" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;" />
               <input type="text" id="newMemPin" placeholder="PIN (default 1234)" maxlength="6" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px;" />
               <button id="addMemBtn" class="btn-top btn-gold" onclick="addNewMember()">Tambah</button>
@@ -342,6 +355,7 @@
     let activeAdminPin = "";
     let selectedManageId = "";
     let verifiedMember = null;
+    let editCoverOrder = [];
 
     function setGridCols(cols) {
       localStorage.setItem("koperasi_grid_cols", cols);
@@ -423,6 +437,12 @@
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById("lightboxImg").src = src.replace("&sz=w800", "&sz=w1600");
+      openModal("lightboxModal");
+    }
+
     function openDetailModal(id) {
       const item = allProducts.find(p => String(p["ID"]) === String(id));
       if (!item) return;
@@ -430,9 +450,26 @@
       const waNumber = formatWA(item["Seller WA"]);
       const msg = `Halo ${item["Seller Name"] || ""}, saya tertarik memesan *${item["Product Name"]}* (${formatRupiah(item["Price"])}) dari Koperasi Langgeng Dharma Utama.`;
 
+      const urls = (Array.isArray(item["ImageUrls"]) && item["ImageUrls"].length > 0)
+        ? item["ImageUrls"].map(fixDriveImg)
+        : [fixDriveImg(item["ImageUrl"])];
+
       const mImg = document.getElementById("modalImg");
-      mImg.src = fixDriveImg(item["ImageUrl"]);
+      mImg.src = urls[0] || FALLBACK_IMG;
       mImg.onerror = function() { this.src = FALLBACK_IMG; };
+
+      const thumbBox = document.getElementById("modalThumbs");
+      thumbBox.innerHTML = "";
+      if (urls.length > 1) {
+        urls.forEach(u => {
+          const t = document.createElement("img");
+          t.src = u;
+          t.onerror = function() { this.style.display = "none"; };
+          t.style.cssText = "width:56px;height:56px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid #cbd5e1;flex-shrink:0;";
+          t.onclick = () => { mImg.src = u; };
+          thumbBox.appendChild(t);
+        });
+      }
 
       const dateStr = formatDateID(item["Upload Date"]);
       const sellerText = item["Seller Name"] ? `Penjual: ${item["Seller Name"]}` : "";
@@ -459,6 +496,7 @@
         document.getElementById("memberLoginBox").style.display = "none";
         document.getElementById("memberPostBox").style.display = "block";
         document.getElementById("inSeller").value = verifiedMember.name;
+        if (verifiedMember.wa) document.getElementById("inWa").value = verifiedMember.wa;
       } else {
         document.getElementById("memberLoginBox").style.display = "block";
         document.getElementById("memberPostBox").style.display = "none";
@@ -482,9 +520,10 @@
         });
         const result = await res.json();
         if (result.ok) {
-          verifiedMember = { id: memberId, pin: memberPin, name: result.name };
+          verifiedMember = { id: memberId, pin: memberPin, name: result.name, wa: result.wa || "" };
           document.getElementById("verifiedMemberLabel").textContent = `Anggota: ${result.name} (${memberId})`;
           document.getElementById("inSeller").value = result.name;
+          if (result.wa) document.getElementById("inWa").value = result.wa;
           document.getElementById("memberLoginBox").style.display = "none";
           document.getElementById("memberPostBox").style.display = "block";
         } else {
@@ -547,6 +586,7 @@
       selectedManageId = id;
       const item = allProducts.find(p => String(p["ID"]) === String(id));
       document.getElementById("manageProductTitle").textContent = name;
+      editCoverOrder = [];
       if (item) {
         document.getElementById("editName").value = item["Product Name"] || "";
         document.getElementById("editCategory").value = item["Category"] || "";
@@ -555,9 +595,35 @@
         document.getElementById("editSeller").value = item["Seller Name"] || "";
         document.getElementById("editWa").value = item["Seller WA"] || "";
         document.getElementById("editPhoto").value = "";
+
+        const rawImgs = String(item["Image"] || "").split(",").map(s => s.trim()).filter(Boolean);
+        const dispUrls = (Array.isArray(item["ImageUrls"]) && item["ImageUrls"].length) ? item["ImageUrls"].map(fixDriveImg) : [];
+        editCoverOrder = rawImgs.map((path, idx) => ({ path, url: dispUrls[idx] || "" }));
       }
+      renderEditCoverPicker();
       document.getElementById("sellerPinInput").value = verifiedMember ? verifiedMember.pin : "";
       openModal("sellerModal");
+    }
+
+    function renderEditCoverPicker() {
+      const box = document.getElementById("editCoverPickerBox");
+      const list = document.getElementById("editCoverThumbs");
+      if (!box || !list) return;
+      if (editCoverOrder.length <= 1) { box.style.display = "none"; return; }
+      box.style.display = "block";
+      list.innerHTML = "";
+      editCoverOrder.forEach((entry, idx) => {
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "position:relative;cursor:pointer;border-radius:8px;overflow:hidden;border:" + (idx === 0 ? "3px solid #f59e0b" : "2px solid #cbd5e1");
+        wrap.innerHTML = `<img src="${entry.url}" style="width:62px;height:62px;object-fit:cover;display:block;" />` +
+          (idx === 0 ? `<span style="position:absolute;bottom:0;left:0;right:0;background:#f59e0b;color:#1e293b;font-size:0.6rem;font-weight:700;text-align:center;">UTAMA</span>` : "");
+        wrap.onclick = () => {
+          const picked = editCoverOrder.splice(idx, 1)[0];
+          editCoverOrder.unshift(picked);
+          renderEditCoverPicker();
+        };
+        list.appendChild(wrap);
+      });
     }
 
     let logoTapCount = 0;
@@ -590,12 +656,19 @@
       const waNumber = formatWA(item["Seller WA"]);
       const message = `Halo ${seller}, saya tertarik memesan *${name}* (${price}) dari Koperasi Langgeng Dharma Utama.`;
       const waLink = waNumber ? buildWaUrl(waNumber, message) : "#";
-      const imgUrl = fixDriveImg(item["ImageUrl"]);
+      const urls = (Array.isArray(item["ImageUrls"]) && item["ImageUrls"].length > 0)
+        ? item["ImageUrls"].map(fixDriveImg)
+        : [fixDriveImg(item["ImageUrl"])];
+      const imgUrl = urls[0] || FALLBACK_IMG;
+      const photoCountBadge = urls.length > 1
+        ? `<span style="position:absolute;top:8px;right:8px;background:rgba(15,23,42,0.75);color:#fff;font-size:0.65rem;font-weight:700;padding:2px 7px;border-radius:6px;">+${urls.length - 1} foto</span>`
+        : "";
 
       const card = document.createElement("div");
       card.className = "card" + (isSold ? " sold-card" : "");
       card.innerHTML = `
         ${isSold ? `<span class="sold-ribbon">TERJUAL</span>` : ""}
+        ${photoCountBadge}
         <div>
           <img src="${imgUrl}" alt="${name}" onerror="this.src='${FALLBACK_IMG}'" class="card-img" onclick="openDetailModal('${id}')" />
           <div class="card-body">
@@ -692,6 +765,16 @@
       });
     }
 
+    async function filesToImagesArray(fileList) {
+      const files = Array.from(fileList || []).slice(0, 4);
+      const result = [];
+      for (const f of files) {
+        const b64 = await fileToBase64(f);
+        result.push({ base64: b64, name: f.name, type: f.type });
+      }
+      return result;
+    }
+
     async function submitNewAd(e) {
       e.preventDefault();
       if (!verifiedMember) { alert("Silakan verifikasi keanggotaan terlebih dahulu."); return; }
@@ -701,16 +784,10 @@
       }
       const btn = document.getElementById("submitAdBtn");
       btn.disabled = true;
-      btn.textContent = "Memublikasikan iklan...";
+      btn.textContent = "Mengunggah & memublikasikan iklan...";
 
       try {
-        const photoFile = document.getElementById("inPhoto").files[0];
-        let imageBase64 = "", imageName = "", imageType = "";
-        if (photoFile) {
-          imageBase64 = await fileToBase64(photoFile);
-          imageName = photoFile.name;
-          imageType = photoFile.type;
-        }
+        const images = await filesToImagesArray(document.getElementById("inPhoto").files);
 
         const payload = {
           action: "create",
@@ -723,7 +800,7 @@
           sellerName: document.getElementById("inSeller").value.trim(),
           sellerWa: document.getElementById("inWa").value.trim(),
           agreedTerms: true,
-          imageBase64, imageName, imageType
+          images: images
         };
 
         const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
@@ -750,13 +827,7 @@
       btn.textContent = "Menyimpan perubahan...";
 
       try {
-        const photoFile = document.getElementById("editPhoto").files[0];
-        let imageBase64 = "", imageName = "", imageType = "";
-        if (photoFile) {
-          imageBase64 = await fileToBase64(photoFile);
-          imageName = photoFile.name;
-          imageType = photoFile.type;
-        }
+        const images = await filesToImagesArray(document.getElementById("editPhoto").files);
 
         const payload = {
           action: "edit",
@@ -768,7 +839,8 @@
           description: document.getElementById("editDesc").value.trim(),
           sellerName: document.getElementById("editSeller").value.trim(),
           sellerWa: document.getElementById("editWa").value.trim(),
-          imageBase64, imageName, imageType
+          imageOrder: editCoverOrder.map(x => x.path).join(", "),
+          images: images
         };
 
         const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
@@ -785,6 +857,7 @@
         btn.textContent = "Simpan Perubahan";
       }
     }
+
     async function manageAction(action, overrideId, overridePin) {
       const id = overrideId || selectedManageId;
       const pin = overridePin || document.getElementById("sellerPinInput").value.trim();
@@ -916,14 +989,21 @@
       list.innerHTML = `<p style="font-size:0.82rem;color:#64748b;">Total ${adminMembers.length} anggota terdaftar:</p>`;
       adminMembers.forEach(m => {
         const isActive = m.status.toLowerCase() === "active";
+        const waNum = formatWA(m.wa || "");
+        const waMsg = `Halo ${m.name}, akun anggota Koperasi Langgeng Dharma Utama Anda sudah aktif!\n\n• ID Anggota: ${m.memberId}\n• PIN Anda: ${m.pin}\n\nSilakan kunjungi & pasang iklan di:\nhttps://github.io`;
+        const waBtnHtml = waNum
+          ? `<a href="${buildWaUrl(waNum, waMsg)}" target="_blank" rel="noopener" class="btn-sm" style="background:#059669;text-decoration:none;">Kirim Info WA</a>`
+          : "";
+
         const row = document.createElement("div");
         row.className = "admin-item";
         row.innerHTML = `
           <div>
             <strong>${m.name}</strong> <span style="font-size:0.75rem;color:#1e40af;">(${m.memberId})</span><br/>
-            <span style="font-size:0.78rem;color:#64748b;">PIN: <code>${m.pin}</code> • Status: <strong style="color:${isActive ? '#059669' : '#dc2626'};">${m.status}</strong></span>
+            <span style="font-size:0.78rem;color:#64748b;">PIN: <code>${m.pin}</code> • WA: ${m.wa || "-"} • Status: <strong style="color:${isActive ? '#059669' : '#dc2626'};">${m.status}</strong></span>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${waBtnHtml}
             <button class="btn-sm" style="background:#2563eb;" onclick="memberAdminAction('resetMemberPin','${m.memberId}')">Reset PIN (1234)</button>
             <button class="btn-sm" style="background:${isActive ? '#d97706' : '#059669'};" onclick="memberAdminAction('toggleMember','${m.memberId}')">${isActive ? 'Nonaktifkan' : 'Aktifkan'}</button>
             <button class="btn-sm" style="background:#dc2626;" onclick="memberAdminAction('deleteMember','${m.memberId}')">Hapus</button>
