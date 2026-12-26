@@ -139,7 +139,7 @@
         </div>
         <div class="form-group">
           <label>PIN Anggota *</label>
-          <input type="password" id="loginMemberPin" placeholder="PIN default: 1234" />
+          <input type="password" id="loginMemberPin" placeholder="Masukkan PIN Anggota Anda" />
         </div>
         <button type="button" id="verifyMemberBtn" class="submit-btn" onclick="verifyMemberLogin()">Verifikasi Keanggotaan</button>
       </div>
@@ -204,7 +204,7 @@
             <span>Saya telah membaca dan menyetujui Syarat & Ketentuan di atas.</span>
           </label>
 
-          <button type="submit" id="submitAdBtn" class="submit-btn">Kirim Iklan untuk Persetujuan</button>
+          <button type="submit" id="submitAdBtn" class="submit-btn">Publikasikan Iklan Sekarang</button>
         </form>
       </div>
     </div>
@@ -212,13 +212,45 @@
   <div id="sellerModal" class="modal-bg" onclick="if(event.target===this) closeModal('sellerModal')">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('sellerModal')">✕</button>
-      <h2 style="font-size:1.15rem;color:#1e3a8a;">Kelola Iklan Anggota</h2>
-      <p id="manageProductTitle" style="font-size:0.9rem;font-weight:600;margin-top:6px;"></p>
+      <h2 style="font-size:1.15rem;color:#1e3a8a;">Edit / Kelola Iklan Anggota</h2>
+      <p id="manageProductTitle" style="font-size:0.88rem;font-weight:600;color:#64748b;margin-top:4px;"></p>
+
       <div class="form-group">
-        <label>Masukkan PIN Anggota Anda (atau Master Admin PIN):</label>
-        <input type="password" id="sellerPinInput" placeholder="Masukkan PIN" />
+        <label>Nama Produk *</label>
+        <input type="text" id="editName" required />
       </div>
-      <div style="display:flex;gap:8px;margin-top:16px;">
+      <div class="form-group">
+        <label>Kategori *</label>
+        <select id="editCategory"></select>
+      </div>
+      <div class="form-group">
+        <label>Harga (Rp) *</label>
+        <input type="number" id="editPrice" min="0" required />
+      </div>
+      <div class="form-group">
+        <label>Deskripsi Produk *</label>
+        <textarea id="editDesc" rows="3" required></textarea>
+      </div>
+      <div class="form-group">
+        <label>Ganti Foto Produk (Biarkan kosong jika tidak diganti)</label>
+        <input type="file" id="editPhoto" accept="image/*" />
+      </div>
+      <div class="form-group">
+        <label>Nama Penjual *</label>
+        <input type="text" id="editSeller" required />
+      </div>
+      <div class="form-group">
+        <label>Nomor WhatsApp Penjual *</label>
+        <input type="tel" id="editWa" required />
+      </div>
+
+      <div class="form-group" style="border-top:1px solid #e2e8f0;padding-top:12px;">
+        <label>Masukkan PIN Anggota Anda (atau Master Admin PIN) *</label>
+        <input type="password" id="sellerPinInput" placeholder="Masukkan PIN untuk menyimpan / ubah status" />
+      </div>
+
+      <button id="saveEditBtn" class="submit-btn" style="background:#1e3a8a;" onclick="submitEditAd()">Simpan Perubahan</button>
+      <div style="display:flex;gap:8px;margin-top:8px;">
         <button class="submit-btn" style="background:#d97706;margin-top:0;" onclick="manageAction('sold')">Tandai Terjual (Sold)</button>
         <button class="submit-btn" style="background:#dc2626;margin-top:0;" onclick="manageAction('delete')">Hapus Iklan</button>
       </div>
@@ -312,8 +344,10 @@
     function populateDropdowns() {
       const filterSelect = document.getElementById("categoryFilter");
       const formSelect = document.getElementById("inCategory");
+      const editSelect = document.getElementById("editCategory");
       filterSelect.innerHTML = '<option value="ALL">Semua Kategori</option>';
       formSelect.innerHTML = '<option value="">-- Pilih Kategori --</option>';
+      if (editSelect) editSelect.innerHTML = "";
 
       allCategories.forEach(cat => {
         const o1 = document.createElement("option");
@@ -323,6 +357,12 @@
         const o2 = document.createElement("option");
         o2.value = cat; o2.textContent = cat;
         formSelect.appendChild(o2);
+
+        if (editSelect) {
+          const o3 = document.createElement("option");
+          o3.value = cat; o3.textContent = cat;
+          editSelect.appendChild(o3);
+        }
       });
     }
 
@@ -452,7 +492,17 @@
 
     function openSellerManage(id, name) {
       selectedManageId = id;
+      const item = allProducts.find(p => String(p["ID"]) === String(id));
       document.getElementById("manageProductTitle").textContent = name;
+      if (item) {
+        document.getElementById("editName").value = item["Product Name"] || "";
+        document.getElementById("editCategory").value = item["Category"] || "";
+        document.getElementById("editPrice").value = parseInt(String(item["Price"] || "0").replace(/[^0-9]/g, ""), 10) || "";
+        document.getElementById("editDesc").value = item["Description"] || "";
+        document.getElementById("editSeller").value = item["Seller Name"] || "";
+        document.getElementById("editWa").value = item["Seller WA"] || "";
+        document.getElementById("editPhoto").value = "";
+      }
       document.getElementById("sellerPinInput").value = verifiedMember ? verifiedMember.pin : "";
       openModal("sellerModal");
     }
@@ -500,7 +550,7 @@
                     ? `<a href="${waLink}" target="_blank" rel="noopener" class="wa-btn">Chat WA (${seller})</a>`
                     : `<span class="sold-badge-btn">Nomor WA tidak tersedia</span>`)
               }
-              <button class="manage-link" onclick="openSellerManage('${id}', '${name.replace(/'/g, "\\'")}')">Kelola / Hapus Iklan</button>
+              <button class="manage-link" onclick="openSellerManage('${id}', '${name.replace(/'/g, "\\'")}')">Edit / Kelola Iklan</button>
             </div>
           </div>
         </div>
@@ -586,7 +636,7 @@
       }
       const btn = document.getElementById("submitAdBtn");
       btn.disabled = true;
-      btn.textContent = "Mengunggah iklan...";
+      btn.textContent = "Memublikasikan iklan...";
 
       try {
         const photoFile = document.getElementById("inPhoto").files[0];
@@ -622,7 +672,51 @@
         alert("Terjadi kesalahan saat mengirim iklan.");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Kirim Iklan untuk Persetujuan";
+        btn.textContent = "Publikasikan Iklan Sekarang";
+      }
+    }
+async function submitEditAd() {
+      const pin = document.getElementById("sellerPinInput").value.trim();
+      if (!pin) { alert("Masukkan PIN Anggota Anda terlebih dahulu."); return; }
+
+      const btn = document.getElementById("saveEditBtn");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan perubahan...";
+
+      try {
+        const photoFile = document.getElementById("editPhoto").files[0];
+        let imageBase64 = "", imageName = "", imageType = "";
+        if (photoFile) {
+          imageBase64 = await fileToBase64(photoFile);
+          imageName = photoFile.name;
+          imageType = photoFile.type;
+        }
+
+        const payload = {
+          action: "edit",
+          id: selectedManageId,
+          pin: pin,
+          productName: document.getElementById("editName").value.trim(),
+          category: document.getElementById("editCategory").value,
+          price: document.getElementById("editPrice").value,
+          description: document.getElementById("editDesc").value.trim(),
+          sellerName: document.getElementById("editSeller").value.trim(),
+          sellerWa: document.getElementById("editWa").value.trim(),
+          imageBase64, imageName, imageType
+        };
+
+        const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+        const result = await res.json();
+        alert(result.message);
+        if (result.ok) {
+          closeModal("sellerModal");
+          await loadData();
+        }
+      } catch (e) {
+        alert("Gagal menyimpan perubahan iklan.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Perubahan";
       }
     }
     async function manageAction(action, overrideId, overridePin) {
