@@ -982,7 +982,8 @@ async function manageAction(action, overrideId, overridePin) {
           <span style="font-size:0.78rem;color:#64748b;">${p["Category"]} • ${formatRupiah(p["Price"])} • Oleh: ${p["Seller Name"]}</span>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0;">
-          ${st.toLowerCase() !== "approved" ? `<button class="btn-sm" style="background:#059669;" onclick="manageAction('approve','${p["ID"]}','${activeAdminPin}')">Approve</button>` : ""}
+          ${st.toLowerCase() === "sold" ? `<button class="btn-sm" style="background:#2563eb;" onclick="manageAction('restore','${p["ID"]}','${activeAdminPin}')">Restore</button>` : ""}
+          ${st.toLowerCase() !== "approved" && st.toLowerCase() !== "sold" ? `<button class="btn-sm" style="background:#059669;" onclick="manageAction('approve','${p["ID"]}','${activeAdminPin}')">Approve</button>` : ""}
           ${st.toLowerCase() !== "sold" ? `<button class="btn-sm" style="background:#d97706;" onclick="manageAction('sold','${p["ID"]}','${activeAdminPin}')">Sold</button>` : ""}
           <button class="btn-sm" style="background:#dc2626;" onclick="manageAction('delete','${p["ID"]}','${activeAdminPin}')">Hapus</button>
         </div>
