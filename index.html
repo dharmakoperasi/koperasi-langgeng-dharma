@@ -23,27 +23,50 @@
     .filters { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
     .filters input { flex: 2; min-width: 200px; padding: 10px 14px; border-radius: 8px; border: none; font-size: 16px; outline: none; }
     .filters select { flex: 1; min-width: 160px; padding: 10px 14px; border-radius: 8px; border: none; font-size: 16px; outline: none; background: #fff; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 24px 0 12px; flex-wrap: wrap; }
     .section-title { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 24px 0 12px; display: flex; align-items: center; gap: 8px; }
+    .section-header .section-title { margin: 0; }
+    .view-switcher { display: flex; gap: 4px; background: #e2e8f0; padding: 3px; border-radius: 8px; }
+    .view-btn { border: none; background: transparent; color: #475569; padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .view-btn.active { background: #1e3a8a; color: #fff; }
     .count-pill { background: #dbeafe; color: #1e40af; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; }
     .status { text-align: center; color: #64748b; padding: 40px 16px; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-    .card { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.06); position: relative; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .card { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.06); position: relative; }
     .card.sold-card { opacity: 0.78; }
-    .sold-ribbon { position: absolute; top: 12px; left: 12px; background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; }
-    .card-img { width: 100%; height: 195px; object-fit: cover; background: #f1f5f9; cursor: pointer; display: block; }
-    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-    .cat-pill { background: #eff6ff; color: #1e40af; font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
-    .seller-txt { font-size: 0.74rem; color: #64748b; }
-    .card-title { font-size: 1.05rem; font-weight: 700; color: #0f172a; cursor: pointer; margin-bottom: 4px; }
-    .card-price { font-size: 1rem; font-weight: 700; color: #1e3a8a; margin-bottom: 8px; }
-    .card-desc { font-size: 0.85rem; color: #475569; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
-    .read-more { background: none; border: none; color: #2563eb; font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-top: 4px; }
-    .card-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 6px; }
-    .wa-btn { display: block; width: 100%; text-align: center; background: #059669; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 10px; border-radius: 9px; }
+    .sold-ribbon { position: absolute; top: 8px; left: 8px; background: #dc2626; color: #fff; font-size: 0.65rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.5px; }
+    .card-img { width: 100%; height: 140px; object-fit: cover; background: #f1f5f9; cursor: pointer; display: block; }
+    .card-body { padding: 10px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
+    .cat-pill { background: #eff6ff; color: #1e40af; font-size: 0.66rem; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+    .seller-txt { font-size: 0.66rem; color: #64748b; }
+    .card-title { font-size: 0.9rem; font-weight: 700; color: #0f172a; cursor: pointer; margin-bottom: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-price { font-size: 0.88rem; font-weight: 700; color: #1e3a8a; margin-bottom: 4px; }
+    .card-desc { font-size: 0.76rem; color: #475569; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+    .read-more { background: none; border: none; color: #2563eb; font-size: 0.7rem; font-weight: 600; cursor: pointer; margin-top: 2px; }
+    .card-footer { margin-top: 8px; padding-top: 8px; border-top: 1px solid #f1f5f9; display: flex; flex-direction: column; gap: 4px; }
+    .wa-btn { display: block; width: 100%; text-align: center; background: #059669; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.78rem; padding: 7px 6px; border-radius: 7px; }
     .wa-btn:hover { background: #047857; }
-    .manage-link { background: none; border: none; color: #64748b; font-size: 0.75rem; cursor: pointer; text-decoration: underline; align-self: center; margin-top: 2px; }
-    .sold-badge-btn { display: block; width: 100%; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 0.85rem; padding: 10px; border-radius: 9px; }
+    .manage-link { background: none; border: none; color: #64748b; font-size: 0.7rem; cursor: pointer; text-decoration: underline; align-self: center; margin-top: 2px; }
+    .sold-badge-btn { display: block; width: 100%; text-align: center; background: #e2e8f0; color: #475569; font-weight: 600; font-size: 0.76rem; padding: 7px 6px; border-radius: 7px; }
+    .grid.cols-1 { grid-template-columns: 1fr !important; gap: 16px !important; }
+    .grid.cols-1 .card-img { height: 220px !important; }
+    .grid.cols-1 .card-body { padding: 14px !important; }
+    .grid.cols-1 .card-title { font-size: 1.05rem !important; }
+    .grid.cols-1 .card-price { font-size: 1rem !important; }
+    .grid.cols-1 .card-desc { font-size: 0.85rem !important; -webkit-line-clamp: 3 !important; }
+    .grid.cols-2 { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+    .grid.cols-2 .card-img { height: 120px !important; }
+    .grid.cols-4 { grid-template-columns: repeat(4, 1fr) !important; gap: 10px !important; }
+    @media (max-width: 600px) {
+      .grid.cols-4 { gap: 6px !important; }
+      .grid.cols-4 .card-img { height: 75px !important; }
+      .grid.cols-4 .card-body { padding: 6px !important; }
+      .grid.cols-4 .card-title { font-size: 0.74rem !important; }
+      .grid.cols-4 .card-price { font-size: 0.72rem !important; }
+      .grid.cols-4 .card-desc, .grid.cols-4 .read-more, .grid.cols-4 .seller-txt { display: none !important; }
+      .grid.cols-4 .wa-btn, .grid.cols-4 .sold-badge-btn { font-size: 0.66rem !important; padding: 5px 3px !important; }
+    }
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 40; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
     .modal-box { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
@@ -100,7 +123,14 @@
     <div id="statusMessage" class="status">Memuat katalog produk...</div>
 
     <div id="activeSection" style="display:none;">
-      <h2 class="section-title">Produk Tersedia <span id="activeCount" class="count-pill">0</span></h2>
+      <div class="section-header">
+        <h2 class="section-title">Produk Tersedia <span id="activeCount" class="count-pill">0</span></h2>
+        <div class="view-switcher" title="Pilih tampilan kolom">
+          <button type="button" class="view-btn" id="btnView1" onclick="setGridCols(1)">1x1</button>
+          <button type="button" class="view-btn" id="btnView2" onclick="setGridCols(2)">2x2</button>
+          <button type="button" class="view-btn" id="btnView4" onclick="setGridCols(4)">4x4</button>
+        </div>
+      </div>
       <div id="productGrid" class="grid"></div>
     </div>
 
@@ -121,7 +151,7 @@
         <p id="modalSeller" class="seller-txt" style="margin-bottom:10px;"></p>
         <div id="modalDesc" style="font-size:0.9rem;color:#334155;line-height:1.55;white-space:pre-line;border-top:1px solid #e2e8f0;padding-top:12px;"></div>
         <div style="margin-top:18px;">
-          <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="wa-btn">Pesan via WhatsApp</a>
+          <a id="modalWaBtn" href="#" target="_blank" rel="noopener" class="wa-btn" style="padding:10px;font-size:0.88rem;">Pesan via WhatsApp</a>
         </div>
       </div>
     </div>
@@ -310,6 +340,27 @@
     let selectedManageId = "";
     let verifiedMember = null;
 
+    function setGridCols(cols) {
+      localStorage.setItem("koperasi_grid_cols", cols);
+      ["productGrid", "soldGrid"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove("cols-1", "cols-2", "cols-4");
+          el.classList.add("cols-" + cols);
+        }
+      });
+      [1, 2, 4].forEach(n => {
+        const btn = document.getElementById("btnView" + n);
+        if (btn) btn.classList.toggle("active", n === cols);
+      });
+    }
+
+    function initGridCols() {
+      const saved = parseInt(localStorage.getItem("koperasi_grid_cols"), 10);
+      const defaultCols = window.innerWidth <= 600 ? 2 : 4;
+      setGridCols([1, 2, 4].includes(saved) ? saved : defaultCols);
+    }
+
     function formatRupiah(value) {
       const num = parseInt(String(value || "").replace(/[^0-9]/g, ""), 10);
       if (isNaN(num)) return value || "-";
@@ -398,7 +449,6 @@
       }
       openModal("detailModal");
     }
-
     function openPostModal() {
       document.getElementById("postForm").reset();
       document.getElementById("changePinBox").style.display = "none";
@@ -536,21 +586,21 @@
             <div>
               <div class="card-meta">
                 <span class="cat-pill">${category}</span>
-                <span class="seller-txt" style="text-align:right;">Oleh: ${seller}${dateLabel ? `<br/><span style="font-size:0.68rem;color:#94a3b8;">${dateLabel}</span>` : ""}</span>
+                <span class="seller-txt" style="text-align:right;">${seller}${dateLabel ? `<br/><span style="font-size:0.62rem;color:#94a3b8;">${dateLabel}</span>` : ""}</span>
               </div>
               <h3 class="card-title" onclick="openDetailModal('${id}')">${name}</h3>
               <p class="card-price">${price}</p>
               <p class="card-desc">${desc}</p>
-              ${desc.length > 90 ? `<button class="read-more" onclick="openDetailModal('${id}')">Baca selengkapnya...</button>` : ""}
+              ${desc.length > 55 ? `<button class="read-more" onclick="openDetailModal('${id}')">Detail...</button>` : ""}
             </div>
             <div class="card-footer">
               ${isSold
-                ? `<span class="sold-badge-btn">Produk Sudah Terjual</span>`
+                ? `<span class="sold-badge-btn">Sudah Terjual</span>`
                 : (waNumber
-                    ? `<a href="${waLink}" target="_blank" rel="noopener" class="wa-btn">Chat WA (${seller})</a>`
-                    : `<span class="sold-badge-btn">Nomor WA tidak tersedia</span>`)
+                    ? `<a href="${waLink}" target="_blank" rel="noopener" class="wa-btn">Chat WA</a>`
+                    : `<span class="sold-badge-btn">WA tidak tersedia</span>`)
               }
-              <button class="manage-link" onclick="openSellerManage('${id}', '${name.replace(/'/g, "\\'")}')">Edit / Kelola Iklan</button>
+              <button class="manage-link" onclick="openSellerManage('${id}', '${name.replace(/'/g, "\\'")}')">Edit / Kelola</button>
             </div>
           </div>
         </div>
@@ -599,7 +649,6 @@
       activeItems.forEach(item => activeGrid.appendChild(buildCard(item, false)));
       soldItems.forEach(item => soldGrid.appendChild(buildCard(item, true)));
     }
-
     function loadData() {
       return fetch(API_URL, { redirect: "follow" })
         .then(res => res.json())
@@ -675,7 +724,8 @@
         btn.textContent = "Publikasikan Iklan Sekarang";
       }
     }
-async function submitEditAd() {
+
+    async function submitEditAd() {
       const pin = document.getElementById("sellerPinInput").value.trim();
       if (!pin) { alert("Masukkan PIN Anggota Anda terlebih dahulu."); return; }
 
@@ -909,6 +959,7 @@ async function submitEditAd() {
 
     document.getElementById("searchInput").addEventListener("input", renderProducts);
     document.getElementById("categoryFilter").addEventListener("change", renderProducts);
+    initGridCols();
     loadData();
   </script>
 </body>
