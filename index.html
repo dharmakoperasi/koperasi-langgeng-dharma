@@ -11,7 +11,7 @@
     .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
     .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 50px; height: 50px; border-radius: 50%; background: #fff; object-fit: contain; padding: 2px; flex-shrink: 0; }
+    .brand img { width: 50px; height: 50px; border-radius: 50%; background: #fff; object-fit: contain; padding: 2px; flex-shrink: 0; cursor: pointer; }
     .brand h1 { font-size: 1.15rem; font-weight: 700; }
     .brand p { font-size: 0.78rem; color: #fcd34d; margin-top: 2px; }
     .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -99,7 +99,7 @@
     <div class="container">
       <div class="header-top">
         <div class="brand">
-          <img src="logo.png" alt="Logo" />
+          <img src="logo.png" alt="Logo" onclick="handleLogoTap()" />
           <div>
             <h1>Koperasi Langgeng Dharma Utama</h1>
             <p>Katalog Komunitas — Jual Beli & Info Anggota</p>
@@ -107,7 +107,6 @@
         </div>
         <div class="nav-actions">
           <button class="btn-top btn-gold" onclick="openPostModal()">+ Pasang Iklan</button>
-          <button class="btn-top btn-outline" onclick="openAdminModal()">Admin</button>
         </div>
       </div>
       <div class="filters">
@@ -138,6 +137,10 @@
       <h2 class="section-title" style="margin-top:36px;color:#64748b;">Sudah Terjual (Sold) <span id="soldCount" class="count-pill" style="background:#fee2e2;color:#991b1b;">0</span></h2>
       <div id="soldGrid" class="grid"></div>
     </div>
+
+    <footer style="margin-top:48px;text-align:center;font-size:0.74rem;color:#94a3b8;">
+      © 2026 <span onclick="openAdminModal()" style="cursor:default;">Koperasi Langgeng Dharma Utama</span>
+    </footer>
   </main>
 
   <div id="detailModal" class="modal-bg" onclick="if(event.target===this) closeModal('detailModal')">
@@ -555,6 +558,19 @@
       }
       document.getElementById("sellerPinInput").value = verifiedMember ? verifiedMember.pin : "";
       openModal("sellerModal");
+    }
+
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    function handleLogoTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminModal();
+        return;
+      }
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
     }
 
     function openAdminModal() {
